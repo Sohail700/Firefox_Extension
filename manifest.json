@@ -1,10 +1,12 @@
 {
-  "manifest_version": 2,
+  "manifest_version": 3,
   "name": "Company URL Checker",
-  "version": "4",
-  "description": "An extension to check if a website belongs to a specific list of companies.",
-  "permissions": ["tabs", "activeTab"],
-  "browser_action": {
+  "version": "5.1.0",
+  "description": "Check websites against a community-maintained company awareness list and manage your own blocked domains.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "Company URL Checker",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -17,11 +19,18 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "browser_action": {
-  "default_popup": "popup.html",
-  "default_icon": "icons/icon48.png"
-},
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["domain-utils.js", "contentScript.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
   "web_accessible_resources": [
-    "companies.json"
+    {
+      "resources": ["companies.json"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
   ]
 }

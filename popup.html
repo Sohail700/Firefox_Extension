@@ -1,20 +1,175 @@
-<!-- FILENAME: popup.html -->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Check Company</title>
-  <link rel="stylesheet" href="popup.css">
-</head>
-<body>
-  <div id="json-container">
-    <a href="https://addons.mozilla.org/en-US/firefox/addon/check-company/">
-      <img class="img" src="icons/palestine.png" alt="">
-    </a>
-    <h1>Check Company</h1>
-    <div id="status"></div>
-  </div>
-  <script src="popup.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Company URL Checker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+
+  <body>
+    <main class="app-shell">
+      <header class="brand-header">
+        <div class="brand-lockup">
+          <img
+            class="brand-logo"
+            src="icons/palestine.png"
+            alt="Company URL Checker logo"
+          />
+          <div>
+            <p class="kicker">Browse with awareness</p>
+            <h1>Company <span>URL Checker</span></h1>
+          </div>
+        </div>
+        <span class="version-tag">v5.1</span>
+      </header>
+
+      <section class="current-card" aria-labelledby="current-heading">
+        <div class="section-heading">
+          <span class="section-index">01</span>
+          <h2 id="current-heading">Current website</h2>
+        </div>
+
+        <p class="host-name" id="site-host">Checking current tab…</p>
+
+        <div class="status-line">
+          <span class="status-dot" id="status-dot"></span>
+          <p id="site-status" role="status" aria-live="polite">
+            Checking this website
+          </p>
+        </div>
+
+        <p class="match-detail" id="match-detail">
+          The result will appear here.
+        </p>
+
+        <div class="source-links" id="source-links"></div>
+
+        <div class="current-actions">
+          <button
+            class="button button-outline button-small"
+            id="add-current"
+            type="button"
+            disabled
+          >
+            ＋ Add this site
+          </button>
+
+          <button
+            class="button button-text button-small"
+            id="allow-current"
+            type="button"
+            disabled
+          >
+            Always allow
+          </button>
+        </div>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settings-heading">
+        <div class="section-heading">
+          <span class="section-index">02</span>
+          <h2 id="settings-heading">Protection settings</h2>
+        </div>
+
+        <label class="setting-row" for="auto-block">
+          <span class="setting-copy">
+            <strong>Automatic blocking</strong>
+            <small>
+              Show a full-page warning when a listed website opens. The warning
+              identifies companies included in your awareness list.
+            </small>
+          </span>
+
+          <span class="switch-wrap">
+            <input id="auto-block" type="checkbox" checked />
+            <span class="switch-ui" aria-hidden="true"></span>
+          </span>
+        </label>
+
+        <p class="microcopy">
+          Enabled by default. When a company is found in your predefined list,
+          the warning displays:
+          <strong>This company supports Israel in Genocide.</strong>
+          You can still choose “Continue anyway” on the warning screen.
+        </p>
+      </section>
+
+      <section class="custom-section" aria-labelledby="custom-heading">
+        <div class="section-heading">
+          <span class="section-index">03</span>
+          <h2 id="custom-heading">Your blocked websites</h2>
+        </div>
+
+        <p class="section-intro">
+          Add a website here. It will be saved on this device and included in
+          automatic blocking.
+        </p>
+
+        <form class="add-form" id="add-form">
+          <label class="sr-only" for="custom-url">Website URL</label>
+
+          <input
+            id="custom-url"
+            name="url"
+            type="text"
+            inputmode="url"
+            autocomplete="url"
+            placeholder="example.com or https://example.com"
+            required
+          />
+
+          <button class="button button-gold" type="submit">Add site</button>
+        </form>
+
+        <p
+          class="form-message"
+          id="form-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <div class="domain-list" id="custom-list" aria-live="polite">
+          <p class="empty-state">No custom websites added yet.</p>
+        </div>
+      </section>
+
+      <section class="allow-section" aria-labelledby="allow-heading">
+        <div class="section-heading compact-heading">
+          <span class="section-index">04</span>
+          <h2 id="allow-heading">Always-allowed websites</h2>
+        </div>
+
+        <div class="domain-list allow-list" id="allow-list">
+          <p class="empty-state">No websites are always allowed.</p>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <p>Made for mindful browsing <span aria-hidden="true">✦</span></p>
+
+        <nav aria-label="Project links">
+          <a
+            href="https://github.com/Sohail700/Firefox_Extension"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+
+          <span>·</span>
+
+          <a
+            href="https://addons.mozilla.org/en-US/firefox/addon/check-company/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Firefox Add-ons</a
+          >
+        </nav>
+      </footer>
+    </main>
+
+    <script src="domain-utils.js"></script>
+    <script src="popup.js"></script>
+  </body>
 </html>
