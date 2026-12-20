@@ -2,7 +2,7 @@
 
 ![Extension Icon](https://github.com/Sohail700/check_company_Extension/assets/84376032/de6348ea-3791-4861-88be-8df002094165)
 
-A browser extension to quickly check if a website belongs to a specific list of companies.
+A browsr extension to quickly check if a website belongs to a specific list of companies.
 
 ![Extension in action](https://github.com/user-attachments/assets/1d0c9938-4333-4de2-b27a-a18473496e29)
 

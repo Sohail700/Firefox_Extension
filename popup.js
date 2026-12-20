@@ -1,4 +1,5 @@
 // Extract base domain from URL (like "starbucks" from "www.starbucks.com", "starbucks.ro", etc.)
+//FILENAME: popup.js
 function extractBaseDomain(url) {
   const hostname = new URL(url).hostname.replace(/^www\./, "");
   const parts = hostname.split(".");

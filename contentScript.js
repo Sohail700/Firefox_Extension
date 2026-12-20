@@ -1,3 +1,4 @@
+//Filemane: contentScript.js
 const blackout = document.createElement('div');
 blackout.style.position = 'fixed';
 blackout.style.top = '0';
