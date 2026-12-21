@@ -2,7 +2,7 @@
 
 # Company URL Checker
 
-![Extension Icon](https://github.com/Sohail700/check_company_Extension/assets/84376032/de6348ea-3791-4861-88be-8df002094165)
+
 
 **Browse with awareness. Review a website before you continue.**
 
